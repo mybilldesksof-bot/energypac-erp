@@ -42,17 +42,24 @@ nav button:hover,nav button.on{background:#ffffff26}
 nav .sub{background:#00205c55}nav .sub button{padding-left:34px;font-size:15px}
 nav .locked{opacity:.45}
 #app{margin-left:52px}
-header{background:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;position:sticky;top:0;z-index:4}
-header select{width:auto}
-#who{margin-left:auto}
-#metal-rates,#rates{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#667}
-#metal-rates label{white-space:nowrap}#metal-rates input{display:inline;margin:0 3px;width:68px;height:24px;padding:3px 4px}
+header{background:#fff;padding:4px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;position:sticky;top:0;z-index:4}
+header select{width:auto;height:26px;padding:3px 8px}
+header .btn{height:28px;min-height:28px;padding:0 12px}
+header .account-actions{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+#top-rates{display:flex;align-items:center;flex:0 1 520px;width:520px;height:20px;max-width:42vw;overflow:hidden;white-space:nowrap;background:#fff4bf;border:1px solid #eadb88;border-radius:6px;padding:0 6px;color:#665;font-size:10px}
+#top-rates-content{display:flex;width:max-content;will-change:transform;animation:top-rates-marquee 28s linear infinite}
+#top-rates-track,#top-rates-copy,.top-rates-track-clone{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#top-rates:hover #top-rates-content,#top-rates:focus-within #top-rates-content{animation-play-state:paused}
+@keyframes top-rates-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#metal-rates,#rates{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;font-size:10px;color:#665}
+#metal-rates label{white-space:nowrap}#metal-rates input{display:inline;margin:0 3px;width:68px;height:20px;padding:1px 4px}
 #metal-rates small,#rates small{font-size:10px;color:#667}
-#metal-refresh{border:0;border-radius:4px;padding:3px 5px;background:#eef0f4;color:#344;cursor:pointer;font-size:10px;white-space:nowrap}
+#metal-refresh{border:0;border-radius:4px;padding:1px 5px;background:#eef0f4;color:#344;cursor:pointer;font-size:10px;white-space:nowrap;height:20px}
 #metal-rates .price-flash{animation:metal-price-flash .8s ease-out}
 @keyframes metal-price-flash{0%{background:#d9f7df}100%{background:transparent}}
-@media(max-width:640px){#metal-rates{max-width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}}
-#rates input{width:78px;height:24px;margin-left:3px;padding:3px 4px}
+@media(max-width:640px){#metal-rates{max-width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}#top-rates{width:100%;max-width:none;flex-basis:100%}}
+#rates input{width:62px;height:18px;margin-left:2px;padding:1px 3px;font-size:10px}
+#top-rates input{background:#fffdf0;border-color:#dccb75;height:20px;font-size:10px}
 #crumb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:12px 16px 0;color:#566;font-size:13px}
 main{padding:10px 16px 30px}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
@@ -60,6 +67,16 @@ main{padding:10px 16px 30px}
 input,select,textarea{width:100%;border:1px solid #8b96a8;border-radius:8px;padding:8px 10px;background:#fff}
 input[type=checkbox]{width:auto}
 input[readonly]{background:#ececec}
+.field-tone-client{background:#e8f7ed!important;color:#137a36!important}
+.field-tone-vendor{background:#fff5bf!important;color:#8a6700!important}
+.field-tone-export{background:#e5f0ff!important;color:#125dc1!important}
+.field-tone-import{background:#ffe0f0!important;color:#c2185b!important}
+.field-tone-domestic{background:#e8f7ed!important;color:#137a36!important}
+.field-tone-merchant{background:#fff5bf!important;color:#8a6700!important}
+.field-tone-purchase{background:#e5f0ff!important;color:#125dc1!important}
+.field-tone-sales{background:#ffe0f0!important;color:#c2185b!important}
+.field-tone-pending{background:#fff5bf!important;color:#8a6700!important}
+.field-tone-closed{background:#e8f7ed!important;color:#137a36!important}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
@@ -80,12 +97,13 @@ tr.del td{text-decoration:line-through;color:#999}
 #ai{border:1px solid #b9d3f5;background:#f1f7ff;border-radius:8px;padding:9px 12px;margin-bottom:12px}
 #ai.err{border-color:#e6a1a1;background:#fff1f1}#ai.warn{border-color:#e8c56b;background:#fff8e6}#ai.ok{border-color:#8fcda9;background:#eefaf2}#ai ul{margin:4px 0 0 18px}
 .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar input[type=search]{width:290px;max-width:100%}
+.card.list .bar{justify-content:flex-start}.card.list #toggleRecycleBin{margin-left:auto}
 .total{background:#dad3ea;border-radius:8px;padding:11px 14px;margin-top:12px}.sum{margin-top:12px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpis .card,.two .card,.dash .card{margin:0}.dash{display:grid;gap:10px}.kpis b{font-size:21px;display:block}
 .dash svg{width:100%;height:170px}#map{min-height:190px}
 @media(max-width:800px){.kpis,.two{grid-template-columns:1fr 1fr}}@media(max-width:560px){.two{grid-template-columns:1fr}header #co{display:none}}
-#dk{background:#2b2d31;border-radius:14px;padding:12px;color:#e8eefc;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#dk{background:#25282d;border-radius:14px;padding:12px;color:#e8eefc;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .dc{background:#101935;border:1px solid #1c2a52;border-radius:12px;padding:12px;min-width:0;color:#e8eefc}.dc>small{display:block;color:#aab6d6}.dc>b{display:block;font-size:22px;color:#fff;margin:8px 0}.dc svg{width:100%;max-height:220px}.dc p{margin-top:8px;font-size:13px}
 .dtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.tick{color:#facc15;font-size:13px}
 .material-price-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.material-price-head h2{margin:0 0 12px}.material-price-head small{color:#667;font-size:12px}
@@ -167,6 +185,14 @@ table.pt{white-space:normal;font-size:inherit;margin:0 0 8px;width:100%}.pt th,.
 #all-details table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;white-space:normal}
 #all-details th,#all-details td{padding:10px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;color:#fff}
 #all-details .ad-hidden{display:none!important}
+#all-details select.ad-party-client,#all-details select.ad-purchase-purchase{background:rgba(34,197,94,.18);border-color:#22c55e;color:#72f29e}
+#all-details select.ad-party-vendor,#all-details select.ad-purchase-sales{background:rgba(255,230,0,.18);border-color:#facc15;color:#ffe600}
+#all-details select.ad-trade-export{background:rgba(0,229,255,.18);border-color:#00e5ff;color:#00e5ff}
+#all-details select.ad-trade-import{background:rgba(255,159,67,.18);border-color:#ff9f43;color:#ffb36b}
+#all-details select.ad-trade-domestic{background:rgba(163,230,53,.18);border-color:#a3e635;color:#b9f36b}
+#all-details select.ad-trade-merchant{background:rgba(232,121,249,.18);border-color:#e879f9;color:#f3a9fc}
+#all-details select.ad-status-pending,#all-details select.ad-lc-pending{background:rgba(255,230,0,.18);border-color:#facc15;color:#ffe600}
+#all-details select.ad-status-closed,#all-details select.ad-lc-closed{background:rgba(34,197,94,.18);border-color:#22c55e;color:#72f29e}
 #all-details .ad-green{color:#22ff88;font-weight:700}#all-details .ad-yellow{color:#ffe600;font-weight:700}
 #all-details .ad-export{color:#00e5ff;font-weight:700}#all-details .ad-import{color:#ff9f43;font-weight:700}
 #all-details .ad-domestic{color:#a3e635;font-weight:700}#all-details .ad-merchant{color:#e879f9;font-weight:700}
@@ -215,7 +241,7 @@ table.pt{white-space:normal;font-size:inherit;margin:0 0 8px;width:100%}.pt th,.
 <div id="shell" hidden>
 <div id="rail"></div><nav id="nav"></nav>
 <div id="app">
-<header><button class="btn" style="min-width:40px;background:#fff;color:#222;border:1px solid #dde1e7" id="menuBtn" aria-label="Menu">☰</button><b id="co" style="font-size:16px">Energypac Engineering Ltd.</b><select id="fy" aria-label="Financial year"></select><span id="metal-rates"></span><span id="rates"></span><span id="who"></span><span id="cloudHeader" class="cloud-status">Connecting to Firestore...</span><button class="btn" style="background:#fff;color:#222;border:1px solid #dde1e7" id="out">Sign out</button></header>
+<header><button class="btn" style="min-width:40px;background:#fff;color:#222;border:1px solid #dde1e7" id="menuBtn" aria-label="Menu">☰</button><b id="co" style="font-size:16px">Energypac Engineering Ltd.</b><select id="fy" aria-label="Financial year"></select><span id="top-rates"><span id="top-rates-content"><span id="top-rates-track"><span id="metal-rates"></span><span id="rates"></span></span><span id="top-rates-copy" aria-hidden="true"></span></span></span><span class="account-actions"><span id="who"></span><span id="cloudHeader" class="cloud-status">Connecting to Firestore...</span><button class="btn" style="background:#fff;color:#222;border:1px solid #dde1e7" id="out">Sign out</button></span></header>
 <div id="crumb"><span id="cname"></span><span id="clock"></span></div>
 <main id="main"></main>
 </div></div>
@@ -247,7 +273,7 @@ const FIREBASE_CONFIG={
  measurementId:"G-W2JEJFT3FR"
 };
 const SHARED_COLLECTION='eel_shared_data';
-let db={data:{},hs:['39073010','39073090','39095000','73181500','83021010','85359090','85369010','85369090','85444999','85469010','85469090'],rates:{BDT:0.72,EUR:102,GBP:116,INR:1,USD:93},ticker:'',co:{name:'ENERGYPAC ENGINEERING LIMITED',address:'PLOT NO. 22, KB BLOCK, 4TH FLOOR, SECTOR-III, SALT LAKE',city:'KOLKATA',state:'WEST BENGAL',stateCode:'19',country:'INDIA',pin:'700098',iec:'0205015794',gst:'19AABCE4975G1ZE',pan:'AABCE4975G',lut:'AD190426013339Z',lutDate:'2026-04-20',fcrn:'F06234',phone:'033 3544 7199',email:'energypackolkata@gmail.com',email2:'eel@energypacindia.in',bank:'',acno:'',ifsc:'',logo:''},users:[{id:'admin',name:'Admin',role:'Admin',menus:[],view:false,active:true}]};
+let db={data:{},hs:['39073010','39073090','39095000','73181500','83021010','85359090','85369010','85369090','85444999','85469010','85469090'],rates:{BDT:0.74079781,EUR:99.740674,GBP:119.46004,INR:1,USD:92.549745},ticker:'',co:{name:'ENERGYPAC ENGINEERING LIMITED',address:'PLOT NO. 22, KB BLOCK, 4TH FLOOR, SECTOR-III, SALT LAKE',city:'KOLKATA',state:'WEST BENGAL',stateCode:'19',country:'INDIA',pin:'700098',iec:'0205015794',gst:'19AABCE4975G1ZE',pan:'AABCE4975G',lut:'AD190426013339Z',lutDate:'2026-04-20',fcrn:'F06234',phone:'033 3544 7199',email:'energypackolkata@gmail.com',email2:'eel@energypacindia.in',bank:'',acno:'',ifsc:'',logo:''},users:[{id:'admin',name:'Admin',role:'Admin',menus:[],view:false,active:true}]};
 db.hs=Array.isArray(db.hs)?db.hs.map(x=>typeof x==='object'?(x.code||x.no||''):x).filter(c=>/^\d{8}$/.test(c)):[];
 db.hsDesc=db.hsDesc&&typeof db.hsDesc==='object'?db.hsDesc:{};
 const tariffCode=x=>typeof x==='object'?String(x.code||x.no||''):String(x||'').replace(/\D/g,'');
@@ -398,7 +424,7 @@ const MENU=[['📊','Dashboard',[]],
 ['🚚','Logistics',[['📝','Data Entry (Logistics)'],['🚛','Transporter Billing & Payment'],['🛃','C&F Billing & Payment']]],
 ['🏬','Inventory',[['📥','Stock In (GRN)'],['📤','Stock Out (Issue)'],['🔧','Stock Adjustment'],['🏬','Warehouse Stock'],['📒','Stock Ledger']]],
 ['👥','HR',[['🗓️','Daily Attendance'],['🪪','Staff Master'],['💰','Salary / Payroll'],['📈','Profit & Loss Report']]],
-['📈','Reports',[['📆','Financial Year Summary'],['👥','Client & Vendor Report'],['📑','All Details'],['🧾','Purchase Order Details'],['📄','Proforma Invoice Details'],['💸','Vendor Payment Report'],['🏦','LC Details Report'],['💰','Sales Invoice Details'],['💰','Client Payment Details'],['🧮','Costing vs Actual'],['📋','Export / Import Register'],['📦','Purchase & Sales Quantity Balance Report']]],
+['📈','Reports',[['📆','Financial Year Summary'],['👥','Client & Vendor Report'],['🧾','Purchase Order Details'],['📄','Proforma Invoice Details'],['💸','Vendor Payment Report'],['🏦','LC Details Report'],['💰','Sales Invoice Details'],['💰','Client Payment Details'],['🧮','Costing vs Actual'],['📋','Export / Import Register'],['📦','Purchase & Sales Quantity Balance Report']]],
 ['⚙️','Setting',[['⚙️','Settings']]]];
 const can=m=>user.role==='Admin'||m==='Dashboard'||(m!=='Setting'&&user.menus.includes(m));
 
@@ -462,7 +488,7 @@ const FORMS={
 'Client / Applicant & Vendor details':{master:1,store:'Party',cols:['name','ptype','trade','country','gst','credit'],
  f:[...F(['name|Party name*']),S('ptype','Party type',['Client','Vendor','Both']),S('trade','Trade type',['Export','Import','Merchant Trade','Domestic (India)']),S('country','Country',COUNTRY),{k:'gst',l:'GST / VAT / Tax ID',hide:r=>r.ptype==='Client'&&['Export','Import','Merchant Trade'].includes(r.trade)},{k:'state',l:'State',hide:r=>r.ptype==='Client'&&['Export','Import','Merchant Trade'].includes(r.trade)},{k:'irc',l:'IRC No.',hide:r=>r.ptype==='Vendor'&&r.trade==='Domestic (India)'},{k:'bin',l:'Importer BIN No.',hide:r=>r.ptype==='Vendor'&&r.trade==='Domestic (India)'},{k:'tin',l:'TIN No.',hide:r=>r.ptype==='Vendor'&&r.trade==='Domestic (India)'},...F(['credit|Credit limit|num','address|Address|area','bank|Bank Name','acno|Account No.','ifsc|IFSC / SWIFT','branch|Branch','bankdet|Bank Account Details|area'])],def:{ptype:'Client',trade:'Export'}},
 'Transport & C&F details':{master:1,store:'Agent',cols:['name','type','country','contact','mobile'],f:F(['name|Name*',S('type','Type',['Transporter','C&F agent']),S('country','Country',COUNTRY),'address|Address','mobile|Mobile No.','email|E-mail','contact|Contact','bank|Bank Name','bankacno|Bank Account No.','bankdet|Bank Account Details|area']),def:{type:'Transporter',country:'India'}},
-'Requisition':{num:'REQ',f:F(['no|Requisition No.*|ro','date|Date|date',S('trade','Trade Type',['Purchase','Sales']),S('v1','Invite Vendor 1',vendors),S('v2','Invite Vendor 2',vendors),S('v3','Invite Vendor 3',vendors),'dept|Department','needby|Required By|date','remarks|Remarks']),items:[...F(['code|Item Code|ro']),REQUISITION_PRODUCT(),...F(['model|Size / Model|ro','itc|ITC HS Code (India)','hs|HS Code No.|purchase-hs']),S('country','Purchase Country*',PURCHASE_COUNTRIES),UNITF(),...F(['qty|Qty|num','note|Note'])],
+'Requisition':{num:'REQ',f:F(['no|Requisition No.*|ro','date|Date|date',S('trade','Trade Type',['Export','Import','Domestic','Merchant Trade']),S('v1','Invite Vendor 1',vendors),S('v2','Invite Vendor 2',vendors),S('v3','Invite Vendor 3',vendors),'dept|Department','needby|Required By|date','remarks|Remarks']),items:[...F(['code|Item Code|ro']),REQUISITION_PRODUCT(),...F(['model|Size / Model|ro','itc|ITC HS Code (India)','hs|HS Code No.|purchase-hs']),S('country','Purchase Country*',PURCHASE_COUNTRIES),UNITF(),...F(['qty|Qty|num','note|Note'])],
  extra:[['Make Quotation','dark',()=>{const q=collect();recalcOn(q);save(()=>{const r=blank('Quotation & Comparison');r.req=q.no;go('Quotation & Comparison');fill({...r,...FORMS[page].pick.req(r)})})}]]},
 'Quotation & Comparison':{num:'QT',cols:['no','date','trade','req','l1','selected'],
  f:F([S('trade','Trade Type*',['Purchase','Sales']),'no|Quotation Ref No.*|ro','date|Date|date',S('req','Requisition No.',names('Requisition','no')),'reqdate|Requisition Date|date',S('ptype','Purchase / Sales Type',['Domestic (India)','Import','Export Leg','Merchant Trade']),S('currency','Currency',CUR),'rate|Rate to INR|num',{k:'v1',l:'Vendor 1',req:true,t:'combo',o:vendors},{k:'v2',l:'Vendor 2',t:'combo',o:vendors},{k:'v3',l:'Vendor 3',t:'combo',o:vendors},{k:'selected',l:'Selected Vendor (for PO)',t:'combo',o:vendors},'l1|Lowest Quotation (L1)|ro','delivery|Delivery','payterm|Payment Terms','validity|Quotation Validity','remarks|Remarks']),
@@ -475,7 +501,7 @@ const FORMS={
  noClose:1,
  extra:[['Make PO','dark',()=>{const q=collect();recalcOn(q);save(()=>{const r={...blank('Purchase Order & Bill'),quote:q.no};go('Purchase Order & Bill');fill({...r,...FORMS[page].pick.quote(r)})})}]]},
 'Purchase Order & Bill':{store:'Purchase Order',cols:['no','date','ptype','vendor','item','total','balance'],labels:{item:'item'},
- f:F([S('ptype','Purchase Type',['Export','Import','Domestic']),S('vendor','Vendor (Selected)*',vendors),S('quote','Quotation Ref No.',names('Quotation & Comparison','no')),'no|Purchase Order No.*','date|PO Date|date','requisitioner|Requisitioner','via|Shipped Via','terms|Terms','gstno|GST No.','lut|LUT No.','gstp|GST %|num','gstamt|GST Amount|ro','shipto|Ship To Address|area','vtax|Vendor Tax Invoices (from receipts below)|ro',S('currency','Currency',CUR),'rate|Rate to INR|num',S('fterms','Freight Terms',['F.O.R','Ex-Works','CIF','CPT']),'freight|Freight Amount|num','orderVal|Order Value (Material)|ro','total|Total Order Value|ro','advp|Advance Payment % (on Order Value)|num','adv|Advance Amount|ro','recVal|Received Material Value|ro','pendVal|Pending Material Value|ro','payable|Payable Value (Received + F.O.R Freight)|ro','paid|Paid so far (Advance + Payments)|ro','balance|Balance Payable|ro','yourRef|Your Ref','attn|Kind Attention','subject|Subject',{k:'poNote',l:'PO Note (Notification / LUT / Destination)',t:'area',full:1},'checkedBy|Checked By','signatory|Authorized Signatory']),
+ f:F([S('ptype','Purchase Type',['Export','Import','Domestic','Merchant Trade']),S('vendor','Vendor (Selected)*',vendors),S('quote','Quotation Ref No.',names('Quotation & Comparison','no')),'no|Purchase Order No.*','date|PO Date|date','requisitioner|Requisitioner','via|Shipped Via','terms|Terms','gstno|GST No.','lut|LUT No.','gstp|GST %|num','gstamt|GST Amount|ro','shipto|Ship To Address|area','vtax|Vendor Tax Invoices (from receipts below)|ro',S('currency','Currency',CUR),'rate|Rate to INR|num',S('fterms','Freight Terms',['F.O.R','Ex-Works','CIF','CPT']),'freight|Freight Amount|num','orderVal|Order Value (Material)|ro','total|Total Order Value|ro','advp|Advance Payment % (on Order Value)|num','adv|Advance Amount|ro','recVal|Received Material Value|ro','pendVal|Pending Material Value|ro','payable|Payable Value (Received + F.O.R Freight)|ro','paid|Paid so far (Advance + Payments)|ro','balance|Balance Payable|ro','yourRef|Your Ref','attn|Kind Attention','subject|Subject',{k:'poNote',l:'PO Note (Notification / LUT / Destination)',t:'area',full:1},'checkedBy|Checked By','signatory|Authorized Signatory']),
  items:[PROD(),...F(['itc|ITC HS Code (India)','hs|HS Code No. (Sales Country)']),UNITF(),...F(['qty|Order Qty|num','price|Price|num'])],
  items2:[...F(['vtaxNo|Vendor Tax Invoice No.','vdate|Invoice Date|date']),PROD(),...F(['itc|ITC HS Code|ro','qty|Received Qty|num','price|Price|ro','amount|Payable Amount|ro'])],
  items2Title:'Vendor Tax Invoices & Material Received (add one row per invoice / product received)',
@@ -510,7 +536,7 @@ const FORMS={
  pick:{pi:r=>{const p=find('Proforma Invoice','no',r.pi);return p?{pidate:p.date,client:p.client,applicant:partyText(p.client),currency:p.currency,value:p.total}:{}}},
  calc:r=>{r.client=firstLine(r.applicant);r.expDays=r.expiry?days(today(),r.expiry):'';r.shipDays=r.shipby?days(today(),r.shipby):'';r.salesVal=sum(live('Sales Invoice').filter(s=>(r.no&&(s.lcNo||s.ref)===r.no)||(r.pi&&(s.lcNo||s.ref)===r.pi)),s=>num(s.total));r.balance=r2(num(r.value)-r.salesVal);r.lcStatus=(num(r.value)>0&&r.balance<100)||(r.shipby&&days(r.shipby,today())>60)?'Closed':r.expiry&&r.expiry<today()?'Expired':'Open'}},
 'Sales Invoice':{cols:['no','date','salesType','client','total','totalInr','lcNo'],
- f:F(['no|Invoice No. & Packing List No.*','date|Invoice Date|date',S('salesType','Sales Type',['Export Leg','Import Leg','Domestic (India)','Merchant Trade']),'invType|Invoice Type|ro',{k:'applicant',l:'Applicant (Client) Name & Address',req:true,t:'addr',newRow:1},'consignee|Consigned to the order of|addr','notify1|Importer / Notify Party 1|addr','notify2|Notify Party 2 (optional)|addr',{k:'client',l:'Client',t:'ro',hide:()=>true},'buyer|Buyers Order No. & Date (= PI No.)|ro', ...tradeFields( [['contractNo','Contract No.',{t:'text',newRow:1}],['contractDate','Contract Date',{t:'date'}],['lcNo','LC No. / Agreement No.',{newRow:1,t:'combo',o:names('LC / Contract','no')}],['lcDate','Date',{t:'date'}],['masterLc','Master LC No.',{t:'text',compact:true}],['irc','IRC No.',{t:'ro'}],['bin','Importer BIN',{t:'ro'}],['tin','TIN',{t:'ro'}],['insurance','Insurance Company Name & Address with Insurance No. & Date',{t:'area',half:1,compact:true}]]),'lut|LUT No. & Date','supply|Place of Supply','vessel|Vessel / Flight No.','loadport|Port of Loading','discharge|Port of Discharge','delivery|Place of Delivery','precarriage|Pre-carriage by','receipt|Place of Receipt by Pre-carriage',S('origin','Country of Origin',COUNTRY),'incoterm|Terms of Delivery (Incoterms)','dest|Final Destination',{k:'marks',l:'Marks & Nos / Container No.',t:'area',compact:true},{k:'pkgs',l:'No & Kind of Pkgs',t:'area',compact:true},{...S('currency','Currency',CUR),hide:isExport},{k:'rate',l:'Rate to INR',t:'num',hide:isExport},'freight|Freight (Invoice Currency)|num',{k:'gsttype',l:'GST Type (Tax Invoice)',t:'sel',o:['IGST','SGST + CGST'],hide:isExport,auto:r=>isExport(r)?'':gstRule(r)},{k:'gstp',l:'GST %',t:'num',hide:isExport},{k:'challan',l:'Challan No.',t:'text',hide:isExport},{k:'challanDate',l:'Challan Date',t:'date',hide:isExport},{k:'vehicle',l:'Vehicle No.',t:'text',hide:isExport},{k:'boxdim',l:'Box Dimension',t:'text',hide:isExport},{k:'vendorCode',l:'Vendor Code',t:'text',hide:isExport},S('warehouse','Warehouse (stock out)',['Bonded Warehouse','Main Warehouse','C&F Custody']),'cpt|Total CPT Value|ro','fca|FCA Value (CPT - Freight)|ro','totalInr|Invoice Value (INR)|ro',{k:'narration',l:'Narration',t:'area',half:1}]),
+ f:F(['no|Invoice No. & Packing List No.*','date|Invoice Date|date',S('salesType','Sales Type',['Export Leg','Import','Domestic (India)','Merchant Trade']),'invType|Invoice Type|ro',{k:'applicant',l:'Applicant (Client) Name & Address',req:true,t:'addr',newRow:1},'consignee|Consigned to the order of|addr','notify1|Importer / Notify Party 1|addr','notify2|Notify Party 2 (optional)|addr',{k:'client',l:'Client',t:'ro',hide:()=>true},'buyer|Buyers Order No. & Date (= PI No.)|ro', ...tradeFields( [['contractNo','Contract No.',{t:'text',newRow:1}],['contractDate','Contract Date',{t:'date'}],['lcNo','LC No. / Agreement No.',{newRow:1,t:'combo',o:names('LC / Contract','no')}],['lcDate','Date',{t:'date'}],['masterLc','Master LC No.',{t:'text',compact:true}],['irc','IRC No.',{t:'ro'}],['bin','Importer BIN',{t:'ro'}],['tin','TIN',{t:'ro'}],['insurance','Insurance Company Name & Address with Insurance No. & Date',{t:'area',half:1,compact:true}]]),'lut|LUT No. & Date','supply|Place of Supply','vessel|Vessel / Flight No.','loadport|Port of Loading','discharge|Port of Discharge','delivery|Place of Delivery','precarriage|Pre-carriage by','receipt|Place of Receipt by Pre-carriage',S('origin','Country of Origin',COUNTRY),'incoterm|Terms of Delivery (Incoterms)','dest|Final Destination',{k:'marks',l:'Marks & Nos / Container No.',t:'area',compact:true},{k:'pkgs',l:'No & Kind of Pkgs',t:'area',compact:true},{...S('currency','Currency',CUR),hide:isExport},{k:'rate',l:'Rate to INR',t:'num',hide:isExport},'freight|Freight (Invoice Currency)|num',{k:'gsttype',l:'GST Type (Tax Invoice)',t:'sel',o:['IGST','SGST + CGST'],hide:isExport,auto:r=>isExport(r)?'':gstRule(r)},{k:'gstp',l:'GST %',t:'num',hide:isExport},{k:'challan',l:'Challan No.',t:'text',hide:isExport},{k:'challanDate',l:'Challan Date',t:'date',hide:isExport},{k:'vehicle',l:'Vehicle No.',t:'text',hide:isExport},{k:'boxdim',l:'Box Dimension',t:'text',hide:isExport},{k:'vendorCode',l:'Vendor Code',t:'text',hide:isExport},S('warehouse','Warehouse (stock out)',['Bonded Warehouse','Main Warehouse','C&F Custody']),'cpt|Total CPT Value|ro','fca|FCA Value (CPT - Freight)|ro','totalInr|Invoice Value (INR)|ro',{k:'narration',l:'Narration',t:'area',half:1}]),
  items:[PROD(),...F(['itc|ITC HS Code (India)','hs|HS Code No. (Sales Country)']),UNITF(),...F(['qty|Qty|num','price|Unit Price|num','nett|Nett Wt (Kgs)|num','gross|Gross Wt (Kgs)|num','pack|Package'])],
  def:{salesType:'Export Leg',invType:'Commercial Invoice & Packing List',supply:'KOLKATA (INDIA)',vessel:'BY ROAD',loadport:'PETRAPOLE LCS (INDIA)',discharge:'BENAPOLE LAND PORT, BANGLADESH',delivery:'BENAPOLE LAND PORT, BANGLADESH',precarriage:'BY ROAD',receipt:'PETRAPOLE LCS (INDIA)',origin:'India',incoterm:'CPT BENAPOLE BY ROAD, BANGLADESH',dest:'DHAKA/BANGLADESH',warehouse:'Bonded Warehouse',currency:'USD'},
  pick:{currency:fillRate,salesType:r=>({gstp:r.salesType==='Domestic (India)'?18:''}),lcNo:r=>{const{pi:p,lc}=refs(r.lcNo);
@@ -682,8 +708,31 @@ function addProducts(r){
 const say=(cls,title,list=[])=>{const a=$('#ai');a.className=cls;a.innerHTML=`<b>🤖 AI Assistant:</b> ${esc(title)}`+(list.length?'<ul>'+list.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'')};
 const labelOf=(def,k)=>(def.labels&&def.labels[k])||(def.f.find(f=>f.k===k)||{l:k}).l;
 const opts=f=>typeof f.o==='function'?f.o():f.o||[];
+const fieldToneClass=(k,v)=>{
+ const key=String(k??'').trim().toLowerCase(),value=String(v??'').trim().toLowerCase();
+ if(['ptype','partytype','party'].includes(key)&&value==='client')return'field-tone-client';
+ if(['ptype','partytype','party'].includes(key)&&value==='vendor')return'field-tone-vendor';
+ if(['trade','tradetype'].includes(key)&&value==='purchase')return'field-tone-purchase';
+ if(['trade','tradetype'].includes(key)&&value==='sales')return'field-tone-sales';
+ if(['trade','tradetype','ptype','purchasetype','salestype'].includes(key)&&(value==='export'||value==='export leg'))return'field-tone-export';
+ if(['trade','tradetype','ptype','purchasetype','salestype'].includes(key)&&(value==='import'||value==='import leg'))return'field-tone-import';
+ if(['trade','tradetype','ptype','purchasetype','salestype'].includes(key)&&(value==='domestic'||value==='domestic (india)'))return'field-tone-domestic';
+ if(['trade','tradetype','ptype','purchasetype','salestype'].includes(key)&&value==='merchant trade')return'field-tone-merchant';
+ if(key==='status'&&value==='pending')return'field-tone-pending';
+ if(key==='status'&&value==='closed')return'field-tone-closed';
+ return'';
+};
+const fieldToneHtml=(k,v)=>{
+ const text=String(v??''),tone=fieldToneClass(k,v);
+ return tone?`<span class="${tone}">${esc(text)}</span>`:esc(text);
+};
+const transactionStatus=x=>{
+ const status=String(x&&x.status||'').trim();
+ return !status||status==='Pending'||status==='Approval pending'?'Pending':'Closed';
+};
 function control(f,id,v,row){
  const a=`id="${id}" data-k="${f.k}"`;
+ const tone=row?fieldToneClass(f.k,v):'',className=[f.wide?'wide':'',tone].filter(Boolean).join(' '),classAttr=className?` class="${className}"`:'';
  if(f.t==='product-select'){
   const choices=live('Product'),selected=row&&row.code?choices.find(product=>product.code===row.code):choices.find(product=>product.name===v);
   const selectedValue=selected?String(selected.code||`legacy:${selected.name}`):v?`legacy:${v}`:'';
@@ -691,15 +740,15 @@ function control(f,id,v,row){
   const legacy=selectedValue.startsWith('legacy:')&&!choices.some(product=>String(product.code||`legacy:${product.name}`)===selectedValue)?`<option value="${esc(selectedValue)}" selected>${esc(v)}</option>`:'';
   return`<div class="product-select"><input type="search" data-product-search="${id}" aria-label="Search products" placeholder="Search products..." autocomplete="off"><select ${a} class="${f.wide?'wide':''}"><option value="">Select a product</option>${legacy}${options}</select></div>`;
  }
- if(f.t==='sel'){const o=uniq([...opts(f),v]);return `<select ${a} class="${f.wide?'wide':''}"><option value=""></option>${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
+ if(f.t==='sel'){const o=uniq([...opts(f),v]);return `<select ${a}${classAttr}><option value=""></option>${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
  if(f.t==='purchase-hs')return `<span class="hs-purchase-wrap"><input ${a} type="text" inputmode="numeric" value="${esc(v)}" autocomplete="off"><small class="hs-purchase-country" id="${id}_country_suffix"></small></span>`;
- if(f.t==='combo')return `<input ${a} class="${f.wide?'wide':''}" list="dl_${id}" value="${esc(v)}" autocomplete="off" placeholder="Select or type"><datalist id="dl_${id}">${uniq(opts(f)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+ if(f.t==='combo')return `<input ${a}${classAttr} list="dl_${id}" value="${esc(v)}" autocomplete="off" placeholder="Select or type"><datalist id="dl_${id}">${uniq(opts(f)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
  if(f.t==='chk')return `<input ${a} type="checkbox"${v==='Yes'?' checked':''}>`;
- if(f.t==='addr')return `<textarea ${a} rows="4" class="addr" placeholder="Name (first line), then address">${esc(v)}</textarea>`;
- if(f.t==='area')return `<textarea ${a} rows="${f.compact?2:3}"${f.compact?' class="compact"':''}>${esc(v)}</textarea>`;
+ if(f.t==='addr')return `<textarea ${a} rows="4" class="${className?className+' ':''}addr" placeholder="Name (first line), then address">${esc(v)}</textarea>`;
+ if(f.t==='area')return `<textarea ${a} rows="${f.compact?2:3}" class="${className?className+' ':''}${f.compact?'compact':''}">${esc(v)}</textarea>`;
  const isItc=f.k==='itc';
  if(isItc)return `<div class="itc-control"><input ${a} type="text" ${f.t==='ro'?'readonly':''} data-itc-code maxlength="8" inputmode="numeric" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="itcLookup" value="${esc(v)}" autocomplete="off"><div class="itc-info" id="${id}_itc_options" data-itc-info hidden></div></div>`;
- return `<input ${a} type="${f.t==='num'?'number':f.t==='date'?'date':'text'}" ${f.t==='num'?'step="any"':''} ${f.t==='ro'?'readonly':''} value="${esc(v)}" autocomplete="off">`;
+ return `<input ${a}${classAttr} type="${f.t==='num'?'number':f.t==='date'?'date':'text'}" ${f.t==='num'?'step="any"':''} ${f.t==='ro'?'readonly':''} value="${esc(v)}" autocomplete="off">`;
 }
 function filterProductChoices(input){
  const select=document.getElementById(input.dataset.productSearch),query=input.value.trim().toLowerCase();
@@ -1040,7 +1089,7 @@ function drawList(){
   ?`<div class="sbtns" data-id="${x.id}"><button class="btn green" data-a="restore">↩ Restore</button><button class="btn red" data-a="delForever">Delete Forever</button></div>`
   :`<div class="sbtns" data-id="${x.id}"><button class="btn blue" data-a="edit">✏️ Edit</button><button class="btn grey" data-a="hist">History${x.history?` (${x.history.length})`:''}</button><button class="btn green" data-a="excel">📗 Excel</button><button class="btn" data-a="mail">✉️ Email</button><button class="btn red" data-a="del">🗑️ Delete</button>${x.status==='Approval pending'&&user.role==='Admin'?'<button class="btn grey" data-a="ok">✔ Approve</button>':''}</div>`;
  const headers=`<tr>${cols.map(k=>`<th>${esc(labelOf(def,k))}</th>`).join('')}${showRecycleBin?'<th>Deleted Date</th><th>Deleted By</th>':'<th>Status</th><th>Last edit</th>'}<th>Action</th></tr>`;
- $('#list').innerHTML=headers+(data.map(x=>`<tr class="${!showRecycleBin&&def.row?def.row(x):''}">${cols.map(k=>`<td>${esc(x[k])}</td>`).join('')}${showRecycleBin?`<td>${x.deletedAt?new Date(x.deletedAt).toLocaleString('en-IN'):'Date unavailable'}</td><td>${esc(x.deletedBy||'Unknown')}</td>`:`<td>${esc(x.status)}${def.closed&&def.closed(x)?' • Bill closed':''}</td><td>${esc(x.editedBy)} | ${new Date(x.editedAt).toLocaleString('en-IN')}</td>`}<td>${actions(x)}</td></tr>`).join('')||`<tr><td colspan="${cols.length+(showRecycleBin?3:3)}">${showRecycleBin?'Recycle Bin is empty.':'No records yet. Fill the form and save.'}</td></tr>`);
+ $('#list').innerHTML=headers+(data.map(x=>{const status=transactionStatus(x),statusTone=fieldToneClass('status',status);return`<tr class="${!showRecycleBin&&def.row?def.row(x):''}">${cols.map(k=>{const tone=fieldToneClass(k,x[k]);return`<td${tone?` class="${tone}"`:''}>${esc(x[k])}</td>`}).join('')}${showRecycleBin?`<td>${x.deletedAt?new Date(x.deletedAt).toLocaleString('en-IN'):'Date unavailable'}</td><td>${esc(x.deletedBy||'Unknown')}</td>`:`<td${statusTone?` class="${statusTone}"`:''}>${esc(status)}${def.closed&&def.closed(x)?' • Bill closed':''}</td><td>${esc(x.editedBy)} | ${new Date(x.editedAt).toLocaleString('en-IN')}</td>`}<td>${actions(x)}</td></tr>`}).join('')||`<tr><td colspan="${cols.length+(showRecycleBin?3:3)}">${showRecycleBin?'Recycle Bin is empty.':'No records yet. Fill the form and save.'}</td></tr>`);
 }
 function csv(file,head,body){
  const cell=v=>{v=String(v??'');if(/^[=+@]|^-(?!\d)/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
@@ -1069,7 +1118,7 @@ function action(a,id){
    drawList();tell('Record permanently deleted.');
   },'Delete Forever');
  }
- if(a==='edit'){editing=id;fill(x);say('','Editing this record.');scrollTo(0,0)}
+ if(a==='edit'){editing=id;openFormView(x);say('','Editing this record.');scrollTo(0,0)}
  if(a==='del'){
   if(!x)return tell('This record no longer exists. Refresh the list and try again.');
   sure('Move this record to the Recycle Bin? You can restore it later or permanently delete it from there.',async()=>{
@@ -1082,17 +1131,31 @@ function action(a,id){
  }
  if(a==='ok'){logVersion(x,'Approved');x.status='Admin approved';persist();drawList()}
 }
+function openFormView(record){
+ const form=$('#form'),list=$('#form + .card.list');
+ if(!form||!list)return;
+ form.hidden=false;list.hidden=true;
+ editing=record&&record.id?record.id:null;
+ fill(record||blank(page));
+ scrollTo(0,0);
+}
+function backToDetailList(){
+ const form=$('#form'),list=$('#form + .card.list');
+ if(!form||!list)return;
+ form.hidden=true;list.hidden=false;
+ editing=null;drawList();scrollTo(0,0);
+}
 function formPage(){
  const def=FORMS[page];
  closeItcLookup();
- $('#main').innerHTML=`<div class="card" id="form">${LOGO()}<h2>Form ${esc(page)}</h2><div id="ai"></div><div class="grid" id="fields"></div>
+ $('#main').innerHTML=`<div class="card" id="form" hidden>${LOGO()}<h2>Form ${esc(page)}</h2><div id="ai"></div><div class="grid" id="fields"></div>
  <div class="itc-lookup" id="itcLookup" role="dialog" aria-label="Indian Customs Tariff matches" hidden><div class="itc-lookup-head"><strong>Indian Customs Tariff matches</strong><button type="button" data-itc-close aria-label="Close ITC HS suggestions">×</button></div><div class="itc-lookup-results" id="itcLookupResults"></div></div>
  ${TABLES(def).length?'<div class="bar"><label><input type="checkbox" id="showSubformDeleted"> Recycle Bin</label></div>':''}
  ${TABLES(def).map(t=>`<h3>${esc(t.title)}</h3><div class="scroll"><table class="items${t.terms?' terms':''}" id="t_${t.k}"></table></div><div class="btns"><button class="btn grey" data-add="${t.k}">${t.add}</button>${t.k==='items'?'<span id="x0"></span>':''}</div>`).join('')}
  ${def.afterItems?.length?'<div class="grid" id="afterItems"></div>':''}
  ${def.foot?'<div class="sum" id="foot"></div>':''}
  <div class="btns"><button class="btn green" id="save">💾 Save</button><button class="btn" id="new">➕ New</button><button class="btn" id="print">🖨️ Print</button><button class="btn" id="rev">🤖 AI Review</button>${def.noClose?'':'<button class="btn grey" id="close">✖ Close</button>'}${(def.extra||[]).map(([l,c],n)=>`<button class="btn ${c}" data-extra="${n}">${l}</button>`).join('')}</div></div>
- <div class="card list"><h2>Details List</h2><div class="bar"><input type="search" id="q" placeholder="🔍 Search..."><button type="button" class="btn grey" id="toggleRecycleBin">Recycle Bin</button></div><div class="scroll"><table id="list"></table></div></div>`;
+ <div class="card list"><h2>Details List</h2><div class="bar"><button type="button" class="btn green" id="newForm">+ New Form</button><input type="search" id="q" placeholder="🔍 Search..."><button type="button" class="btn grey" id="toggleRecycleBin">Recycle Bin</button></div><div class="scroll"><table id="list"></table></div></div>`;
  TABLES(def).forEach(t=>$('#t_'+t.k).parentElement.insertAdjacentHTML('afterend','<small>Subform row changes are saved when you click the main Save button.</small>'));
  showDeletedRows=false;showRecycleBin=false;say('','Ready. I will check this form before saving.');
  fill(blank(page));drawList();
@@ -1111,7 +1174,7 @@ function formPage(){
   }
  };
  $('#form').onpointerdown=e=>{if(!e.target.closest('[data-itc-code],#itcLookup'))closeItcLookup()};
- $('#save').onclick=async()=>{const button=$('#save');button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Saving…';try{await save()}catch(error){say('err','Not saved. An unexpected error occurred:',[error.message||String(error)]);scrollTo(0,0)}finally{if(button.isConnected){button.disabled=false;button.removeAttribute('aria-busy');button.textContent='💾 Save'}}};$('#rev').onclick=review;$('#new').onclick=()=>{editing=null;render();askDate()};$('#print').onclick=()=>preview(page,recalc());if($('#close'))$('#close').onclick=()=>go('Dashboard');
+ $('#save').onclick=async()=>{const button=$('#save');button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Saving…';try{await save()}catch(error){say('err','Not saved. An unexpected error occurred:',[error.message||String(error)]);scrollTo(0,0)}finally{if(button.isConnected){button.disabled=false;button.removeAttribute('aria-busy');button.textContent='💾 Save'}}};$('#rev').onclick=review;$('#new').onclick=()=>{openFormView();askDate()};$('#newForm').onclick=()=>{openFormView();askDate()};$('#print').onclick=()=>preview(page,recalc());if($('#close'))$('#close').onclick=backToDetailList;
  $('#form').onclick=e=>{if(e.target.closest('[data-itc-close]'))return closeItcLookup();const sel=e.target.closest('[data-sel]'),low=e.target.closest('[data-l1]');
   if(sel||low){const r=recalc(),v=sel?r['v'+sel.dataset.sel]:r.l1name;if(!v)return tell('Enter the Qty and a price for every item for at least one Vendor first.');$('#f_selected').value=v;return recalc()}
   const add=e.target.closest('[data-add]'),del=e.target.closest('[data-x]'),restore=e.target.closest('[data-restore-row]'),forever=e.target.closest('[data-delete-row-forever]'),ex=e.target.closest('[data-extra]');
@@ -1150,13 +1213,15 @@ function popup(html){
 }
 function showHistory(id){
  const def=FORMS[page],x=all(page).find(v=>v.id===id),h=x.history||[];
+ const latest=h.length?h[h.length-1]:null;
+ const lastEdit=latest?`${latest.action||'Edited'} by ${latest.by||'Unknown'}, ${new Date(latest.at).toLocaleString('en-IN')}`:x.editedAt?`Current record edited by ${x.editedBy||'Unknown'}, ${new Date(x.editedAt).toLocaleString('en-IN')}`:'No edits yet.';
  const label=k=>(def.f.find(f=>f.k===k)||TABLES(def).find(t=>t.k===k)||{}).l||(TABLES(def).find(t=>t.k===k)||{}).title||k;
  const blocks=h.map((v,n)=>{
   const next=h[n+1]?h[n+1].before:x;
   const changed=dataKeys(def).filter(k=>showValue(v.before[k])!==showValue(next[k]));
   return`<h3>${n+1}. ${esc(v.action||'Edited')} by ${esc(v.by)}, ${new Date(v.at).toLocaleString('en-IN')}</h3>${changed.length?`<div class="scroll"><table><tr><th>Field</th><th>Old value</th><th>New value</th></tr>${changed.map(k=>`<tr><td>${esc(label(k))}</td><td>${esc(showValue(v.before[k]))}</td><td>${esc(showValue(next[k]))}</td></tr>`).join('')}</table></div><button class="btn green" data-v="${n}" style="margin-top:6px">↩ Restore old values</button>`:''}`;
  }).reverse().join('');
- const d=popup('<h2>Change history</h2>'+(blocks||'<p>No changes yet.</p>'));
+ const d=popup(`<h2>Change history</h2><label>Last Edit<input type="text" readonly value="${esc(lastEdit)}"></label>${blocks||'<p>No changes yet.</p>'}`);
  d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{d.remove();restore(id,+b.dataset.v)});
 }
 /* restore(id) brings back a deleted record; restore(id,n) brings back old values. The current values go to history first. */
@@ -1298,7 +1363,7 @@ function genericDoc(name,r){
  (afterItems.length?pairs(afterItems.map(f=>[printLabel(f.l),value(f)])):'')+sign();
 }
 const docFor=(name,r)=>{const d=DOCS[name];return{html:d?d.make(r):genericDoc(name,r),land:!!(d&&d.land)}};
-const reportDoc=(t,hd,body)=>head()+title(t.toUpperCase())+line(`Financial Year ${fyName(+$('#fy').value)}`)+grid(hd,body.map(r=>r.map((v,n)=>{const amount=isPrintAmountLabel(hd[n]);return td(amount?printAmountValue(v):v,typeof v==='number'?'n':'')})));
+const reportDoc=(t,hd,body)=>head()+title(t.toUpperCase())+line(`Financial Year ${fyName(+$('#fy').value)}`)+grid(hd,body.map(r=>r.map((v,n)=>{const value=v&&typeof v==='object'&&Object.prototype.hasOwnProperty.call(v,'text')?v.text:v;const amount=isPrintAmountLabel(hd[n]);return td(amount?printAmountValue(value):value,typeof value==='number'?'n':'')})));
 
 function sheetEl(html,land){
  $('#pv')?.remove();
@@ -1688,7 +1753,7 @@ function pnl(){
 }
 const MONEYK=/INR|Amount|Total|Value|Sales|Received|Purchase|Expenses|Logistics|DBK|Profit|Balance|Pending|Paid/i;
 function report(title,head,body,extra='',foot=''){
- $('#main').innerHTML=`<div class="card">${LOGO()}<h2>${esc(title)}</h2>${extra}<div class="bar"><input type="search" id="reportSearch" placeholder="🔍 Search this report..."></div><div class="btns" style="margin:0 0 12px"><button class="btn" id="print">🖨️ Print</button><button class="btn green" id="xl">📗 Excel</button></div><div class="scroll"><table id="reportTable"><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${body.map(r=>`<tr data-report-row>${r.map(v=>typeof v==='number'?`<td class="n">${money(v)}</td>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">No data.</td></tr>`}${body.length?`<tr id="reportNoMatch" hidden><td colspan="${head.length}">No matching rows.</td></tr>`:''}</table></div>${foot?`<div class="total">${foot}</div>`:''}</div>`;
+ $('#main').innerHTML=`<div class="card">${LOGO()}<h2>${esc(title)}</h2>${extra}<div class="bar"><input type="search" id="reportSearch" placeholder="🔍 Search this report..."></div><div class="btns" style="margin:0 0 12px"><button class="btn" id="print">🖨️ Print</button><button class="btn green" id="xl">📗 Excel</button></div><div class="scroll"><table id="reportTable"><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${body.map(r=>`<tr data-report-row>${r.map(v=>typeof v==='number'?`<td class="n">${money(v)}</td>`:v&&typeof v==='object'&&v.html?`<td>${v.html}</td>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">No data.</td></tr>`}${body.length?`<tr id="reportNoMatch" hidden><td colspan="${head.length}">No matching rows.</td></tr>`:''}</table></div>${foot?`<div class="total">${foot}</div>`:''}</div>`;
  $('#reportSearch').oninput=e=>{const q=e.target.value.trim().toLowerCase(),rows=$$('#reportTable [data-report-row]');let found=0;rows.forEach(row=>{row.hidden=!!q&&!row.textContent.toLowerCase().includes(q);if(!row.hidden)found++});const noMatch=$('#reportNoMatch');if(noMatch)noMatch.hidden=!q||found>0};
  $('#print').onclick=()=>showSheet(title,reportDoc(title,head,body),true);$('#xl').onclick=()=>excelHtml(title,reportDoc(title,head,body),true);
 }
@@ -1718,7 +1783,7 @@ function fySummary(){
  '<p style="margin-bottom:12px">Purchase by P.O. date, Sales by invoice date. Stock still in warehouse is not deducted from purchase, so a year with purchases but no invoices shows a loss.</p>',
  `7-YEAR TOTAL – Sales ₹ ${t('sales')} | Received ₹ ${t('rec')} | Purchase ₹ ${t('buy')} | Expenses ₹ ${t('exp')} | Profit / Loss ₹ ${t('profit')}`);
 }
-function listReport(title,form){const def=FORMS[form],cols=columns(def);report(title,cols.map(k=>labelOf(def,k)),fyRows(form,+$('#fy').value).map(x=>cols.map(k=>x[k]??'')))}
+function listReport(title,form){const def=FORMS[form],cols=columns(def);report(title,cols.map(k=>labelOf(def,k)),fyRows(form,+$('#fy').value).map(x=>cols.map(k=>{const v=x[k]??'',tone=fieldToneClass(k,v);return tone?{text:String(v),html:fieldToneHtml(k,v)}:v})));}
 function clientVendorReport(){
  const partyType=flt.partyType||'',tradeType=flt.tradeType||'';
  const parties=live('Party').filter(x=>(!partyType||x.ptype===partyType)&&(!tradeType||x.trade===tradeType));
@@ -1811,6 +1876,12 @@ function allDetailsShowReport(){
 function allDetailsPreview(){
  const party=$('#ad-party').value,trade=$('#ad-trade').value,purchase=$('#ad-purchase').value;
  const complete=$('#ad-complete').value==='yes',lc=$('#ad-lc').value==='yes';
+ const setValueClass=(id,prefix,value)=>{const el=$('#'+id);if(el)el.className=prefix+'-'+value.toLowerCase().replace(/[^a-z]+/g,'-')};
+ setValueClass('ad-party','ad-party',party);
+ setValueClass('ad-trade','ad-trade',trade==='Merchant Trade'?'merchant':trade);
+ setValueClass('ad-purchase','ad-purchase',purchase);
+ setValueClass('ad-complete','ad-status',complete?'closed':'pending');
+ setValueClass('ad-lc','ad-lc',lc?'closed':'pending');
  $('#ad-preview').innerHTML=`Preview: ${allDetailsPartyColor(party)} | ${allDetailsTradeColor(trade)} | ${allDetailsPurchaseColor(purchase)} | Status: ${allDetailsBadge(complete)} | LC: ${allDetailsBadge(lc)}`;
 }
 function allDetailsSave(){
@@ -1890,7 +1961,7 @@ const METAL_PRICE_FIELDS=[
  ['gold','Gold (INR / 10gm)'],
  ['silver','Silver (INR / Kg)']
 ];
-let materialPrices={gold:'',silver:''};
+let materialPrices={gold:'109796',silver:'127349'};
 let materialPriceEdited=new Set(),materialPriceUpdated='Loading... · Next update in 6 min',materialPriceTimer=null,materialPriceRequestPending=false,materialPriceLoaded=false,materialMobileScrollTimer=null;
 function usdInrRate(){
  const usdInput=$('[data-h="USD"], [data-rate="USD"]'),rate=Number.parseFloat(usdInput?usdInput.value:db.rates.USD);
@@ -1904,6 +1975,17 @@ function drawMaterialPrices(){
  $('#metal-refresh').onclick=refreshMetalPrices;
  startMobileMetalScroll();
  syncMaterialPrices();
+ syncTopRatesCopy();
+}
+function syncTopRatesCopy(){
+ const track=$('#top-rates-track'),copy=$('#top-rates-copy');
+ if(!track||!copy)return;
+ const clone=track.cloneNode(true);
+ clone.removeAttribute('id');
+ clone.className='top-rates-track-clone';
+ clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ copy.replaceChildren(clone);
+ copy.inert=true;
 }
 function syncMaterialPrices(){
  $$('[data-material-price]').forEach(input=>{const key=input.dataset.materialPrice;if(!materialPriceEdited.has(key))input.value=materialPrices[key];input.placeholder=materialPrices[key]?'':!materialPriceLoaded?'Loading...':'Rate unavailable'});
@@ -2239,6 +2321,7 @@ function drawRates(){
  $$('[data-h]').forEach(i=>i.onchange=()=>setRate(i.dataset.h,i.value));
  $('#rateRefresh').onclick=()=>refreshLiveRates(true);
  updateRateStatus();
+ syncTopRatesCopy();
 }
 async function refreshLiveRates(force=false){
  if(rateFetchPending||!user||$('#shell').hidden)return;
